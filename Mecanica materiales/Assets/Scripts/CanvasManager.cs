@@ -8,6 +8,7 @@ public class CanvasManager : MonoBehaviour
     [SerializeField] Canvas options;
     [SerializeField] Canvas game;
     [SerializeField] Canvas pause;
+    [SerializeField] Canvas win;
     Canvas prev;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,6 +18,7 @@ public class CanvasManager : MonoBehaviour
         game.enabled = false;
         Cursor.visible = true;
         pause.enabled = false;
+        win.enabled = false;
         Time.timeScale = 0;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
@@ -86,5 +88,14 @@ public class CanvasManager : MonoBehaviour
     public void MainMenu()
     {
         SceneManager.LoadScene("SampleScene");
+    }
+
+    public void Win()
+    {
+        game.enabled = false;
+        win.enabled = true;
+        Time.timeScale = 0;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 }

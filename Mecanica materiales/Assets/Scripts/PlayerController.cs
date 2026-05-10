@@ -69,16 +69,20 @@ public class PlayerController : MonoBehaviour
             transform.position = spawnPoint;
             transform.rotation = Quaternion.Euler(0, 0, 0);
         }
+        if(Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            Push();
+        }
 
 
         float mouseX = Input.GetAxis("Mouse X") * sensibilidad * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * sensibilidad * Time.deltaTime;
 
-        xRotation -= mouseY; // Invertir el eje Y para comportamiento estándar
+        xRotation -= mouseY; // Invertir el eje Y para comportamiento estï¿½ndar
         xRotation = Mathf.Clamp(xRotation, -89.9f, 89.9f); // Limitar la vista vertical
         yRotation -= mouseX;
         this.transform.localRotation = Quaternion.Euler(0, -yRotation * (16 / 9), 0);
-        camera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f); // Rotar cámara vertical
+        camera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f); // Rotar cï¿½mara vertical
         rb.linearVelocity = Vector3.zero;
     }
 
@@ -87,6 +91,18 @@ public class PlayerController : MonoBehaviour
     {
         sensibilidad = sensitivity.value * sensitivityFactor;
         senText.text = "Sensibilidad: " + sensitivity.value.ToString("F2");
+    }
+
+    void Push()
+    {
+        RaycastHit hit;
+        if(Physics.Raycast(camera.transform.position, camera.transform.forward, out hit, 5f))
+        {
+            if(hit.transform.CompareTag("Cubo"))
+            {
+                hit.transform.GetComponent<Rigidbody>().AddForce(camera.transform.forward * 500f);
+            }
+        }
     }
 }
 
